@@ -495,4 +495,4 @@ The GNU General Public License is available at http://www.gnu.org/licenses/.
 
 Developed and maintained by **7x** — https://se7enx.com
 
-
+**Official status:** Officially Supported for Exponential 6.

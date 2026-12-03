@@ -24,6 +24,7 @@
         "ext-curl": "OAuth handlers use cURL for token / userinfo requests"
     },
     "extra": {
+        "exponential": { "status": "supported" },
         "exponential-extension-name": "sevenx_authentication_2fa",
         "ezpublish-legacy-extension-name": "sevenx_authentication_2fa"
     }
