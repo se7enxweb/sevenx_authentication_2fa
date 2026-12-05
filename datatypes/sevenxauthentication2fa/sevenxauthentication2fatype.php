@@ -169,9 +169,13 @@ class sevenxAuthentication2faType extends eZDataType
         return 'string';
     }
 
+    /**
+     * '1' when the field asks for a second step, '' otherwise: never the stored value, which holds the secret, the
+     * recovery hashes and the app passwords (bin/php/sevenx2fasortkeys.php rewrites the keys stored before 1.0.23)
+     */
     function sortKey( $contentObjectAttribute )
     {
-        return $contentObjectAttribute->attribute( 'data_text' );
+        return sevenxAuthentication2fa::sortKeyFor( $contentObjectAttribute->attribute( 'data_text' ) );
     }
 
     function title( $contentObjectAttribute, $name = null )

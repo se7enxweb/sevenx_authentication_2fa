@@ -179,6 +179,23 @@ class sevenxAuthentication2fa
         return $this->method === 'totp' && $this->verified && $this->secret !== '';
     }
 
+    /**
+     * The sort key of a stored value: '1' when it asks for a second step, '' otherwise. Never the stored value itself,
+     * so ezcontentobject_attribute.sort_key_string holds no secret, recovery hash or app password. Read from the
+     * stored JSON without decrypting, so it is the same with or without the secret key.
+     * @param string|null $json the stored value (data_text)
+     * @return string
+     */
+    public static function sortKeyFor( $json )
+    {
+        $data = $json ? json_decode( (string)$json, true ) : null;
+        if ( !is_array( $data ) || !isset( $data['method'] ) )
+            return '';
+        if ( $data['method'] === 'email' )
+            return '1';
+        return ( $data['method'] === 'totp' && !empty( $data['verified'] ) && isset( $data['secret'] ) && (string)$data['secret'] !== '' ) ? '1' : '';
+    }
+
     public function method()
     {
         return $this->method;
