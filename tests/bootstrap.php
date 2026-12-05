@@ -20,6 +20,7 @@ require_once $checkout . '/classes/sevenxauthentication2faredirect.php';
 require_once $checkout . '/classes/sevenxauthentication2facrypto.php';
 require_once $checkout . '/classes/sevenxauthentication2fa.php';
 require_once $checkout . '/classes/sevenxauthentication2fapolicy.php';
+require_once $checkout . '/classes/sevenxauthentication2fasortkeys.php';
 
 // The kernel's interface of the sign-in paths outside the web login form (Exponential 6.0.15), declared here as the
 // kernel declares it when the tests run without a kernel, so the handler's own rules are tested too

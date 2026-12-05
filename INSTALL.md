@@ -409,6 +409,18 @@ Register `extension/sevenx_authentication_2fa/cronjobs/sevenx2facleanup.php` in
 php extension/sevenx_authentication_2fa/bin/php/sevenx2facleanup.php
 ```
 
+Up to 1.0.22 the 2FA field also stored its whole value (the encrypted secret,
+the recovery code hashes, the app passwords) as its sort key in
+`ezcontentobject_attribute.sort_key_string`. From 1.0.23 the sort key is `1`
+when the second step is on and empty otherwise. Rewrite the keys stored before
+once after upgrading (it changes only rows that need it, so it can be run
+again; `--dry-run` only counts them):
+
+```bash
+php extension/sevenx_authentication_2fa/bin/php/sevenx2fasortkeys.php --dry-run
+php extension/sevenx_authentication_2fa/bin/php/sevenx2fasortkeys.php
+```
+
 ## Security audit logging
 
 All authentication events are logged to `var/log/auth.log` and to ezdebug. See
